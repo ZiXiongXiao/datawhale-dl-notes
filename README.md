@@ -8,7 +8,13 @@ Datawhale 第 87 期组队学习 · [课程材料](https://github.com/datawhalec
 
 同样的三条数据，整批算梯度是 −2，拆成两批、把两个平均损失等权相加再除以 2，梯度变成 +1.5。换一条样本留到最后，结果又变了。[手算与实测](task01/README.md) · [代码](task01/batches.py) · [原始数据](task01/one_step.csv)
 
-## 复现
+## 运行实验
+
+**[服务器环境与 GitHub 同步指南](docs/server.md)** · **[GPU 实例排序与保活方案](docs/gpu-plan.md)** · [实验代码](labs/) · [启动脚本](server.sh)
+
+在有 NVIDIA GPU 和 CUDA 版 PyTorch 的 Linux 实例上，进入仓库后运行 `bash server.sh` 验证单卡，再用 `bash server.sh all` 跑五个阶段的小实验。仅用 CPU 可以运行 `python labs/run.py all --device cpu`。后续阶段的代码用于预习，正式笔记会单独发布。
+
+## 复现 Task 1
 
 进入仓库根目录，在已装 PyTorch 的 Python 环境中运行以下命令。所有数据都在脚本内，无需 GPU。
 

@@ -9,3 +9,17 @@ __pycache__/
 .env
 data/
 runs/
+.venv-gpu/
+.env.*
+*.log
+*.pt.tmp
+checkpoints/
+*.ckpt
+*.pem
+*.key
+*.bin
+*.tar.gz
+*.zip
+.cache/
+wandb/
+datasets/
