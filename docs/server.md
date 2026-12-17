@@ -20,7 +20,7 @@ bash server.sh          # 1) 验证 CUDA，跑 tiny MiniGPT
 bash server.sh all      # 2) 五个阶段的小实验
 ```
 
-第一次用（或换了实例）才需要 clone 和配环境，见下面两节。
+第一次用（或换了实例）：跑一次 `bash bootstrap.sh`，它自己判断要不要装 CUDA 版 torch，见 [换机器只跑一条命令](switch-machine.md)。
 
 ## 1. 第一次：把仓库拉到服务器
 
