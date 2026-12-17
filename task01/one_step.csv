@@ -1,0 +1,5 @@
+strategy,gradient,w_after,sample_mse_after
+full,-2.0,0.2,6.786666666666668
+"2+1, equal batch weight",1.5,-0.15000000000000002,7.405
+"2+1, sample weight",-2.0,0.2,6.786666666666668
+"1+1+1, equal batch weight",-2.0,0.2,6.786666666666668

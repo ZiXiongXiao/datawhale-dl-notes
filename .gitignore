@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+*.pt
+*.pth
+*.safetensors
+*.pdf
+.env
+data/
+runs/
