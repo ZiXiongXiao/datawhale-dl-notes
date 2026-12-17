@@ -26,6 +26,15 @@ cd ~/datawhale-dl-notes && git pull --ff-only && bash bootstrap.sh
 
 最后一行会告诉你三种结果之一：`image-cuda`（镜像自带，零安装）、`venv-cuda`（新建环境）、`cpu-only`（这台上没卡）。
 
+环境好了以后，**按机型进对应的文件夹**（见 [machines/](../machines/README.md)）：
+
+```bash
+bash machines/vgpu-48g/run.sh        # 335 / 336
+bash machines/rtx4090-24g/run.sh     # 254
+bash machines/vgpu-32g/run.sh        # 987
+bash machines/cpu/run.sh             # 本机 / 无卡模式
+```
+
 只看不动：`bash bootstrap.sh --report`；只配环境不冒烟：`bash bootstrap.sh --skip-smoke`。
 
 ## 四台的对照表

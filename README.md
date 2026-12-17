@@ -10,7 +10,7 @@ Datawhale 第 87 期组队学习 · [课程材料](https://github.com/datawhalec
 
 ## 运行实验
 
-**[换机器只跑一条命令](docs/switch-machine.md)** · [服务器环境与 GitHub 同步指南](docs/server.md) · [GPU 实例排序与保活方案](docs/gpu-plan.md) · [实验代码](labs/) · [启动脚本](server.sh)
+**[换机器只跑一条命令](docs/switch-machine.md)** · [服务器环境与 GitHub 同步指南](docs/server.md) · [GPU 实例排序与保活方案](docs/gpu-plan.md) · [各机型入口](machines/README.md) · [实验代码](labs/) · [启动脚本](server.sh)
 
 新机器先运行 `bash bootstrap.sh`（自动判断要不要装 CUDA 版 torch，幂等），再跑 `bash server.sh` 验证单卡，再用 `bash server.sh all` 跑五个阶段的小实验。仅用 CPU 可以运行 `python labs/run.py all --device cpu`。后续阶段的代码用于预习，正式笔记会单独发布。
 

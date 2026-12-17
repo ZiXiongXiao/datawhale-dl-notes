@@ -10,7 +10,7 @@ from torch.nn import functional as F
 from minigpt import MiniGPT, train_step
 
 
-def fit(device, text: Path, steps, resume, out: Path):
+def fit(device, text: Path, steps, resume, out: Path, batch=8):
     if text.stat().st_size > 16 * 1024**2:
         raise SystemExit("演示脚本只接收 16 MiB 以内的文本。")
     raw = text.read_bytes()
@@ -44,10 +44,10 @@ def fit(device, text: Path, steps, resume, out: Path):
     folder = Path(tempfile.mkdtemp(prefix="text-", dir=out))
     dest = folder / "last.pt"
     print(f"vocab={len(vocab)}, train windows={len(windows)}, valid windows={len(valid)}")
-    print(f"Start={start}, goal={steps}, checkpoint={dest}", flush=True)
+    print(f"Start={start}, goal={steps}, batch={batch}, checkpoint={dest}", flush=True)
     for step in range(start + 1, steps + 1):
         model.train()
-        indices = torch.randint(len(windows), (8,), generator=rng).to(device)
+        indices = torch.randint(len(windows), (batch,), generator=rng).to(device)
         loss = train_step(model, opt, windows[indices])
         if step == start + 1 or step % 50 == 0 or step == steps:
             model.eval()

@@ -1,0 +1,13 @@
+{
+  "name": "vgpu-32g",
+  "gpu": "vGPU-32GB（切分卡，显存最小）",
+  "machines": [
+    "987 机 · 4v5vvcc7kl-79d12678"
+  ],
+  "device": "cuda",
+  "batch": 8,
+  "bench_batch": 64,
+  "steps": 200,
+  "threads": 4,
+  "notes": "只跑小实验；显存最小，batch 收着用。"
+}

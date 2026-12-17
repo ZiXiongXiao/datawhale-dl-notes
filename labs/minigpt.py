@@ -66,7 +66,7 @@ def train_step(model, opt, windows):
     return loss.item()
 
 
-def small_run(device):
+def small_run(device, batch=8):
     # 只考察短序列的拟合与生成能力，不能用于评估语言能力。
     repeat = "春风吹过山谷，溪水流向大海。"
     vocab = sorted(set(repeat))
@@ -79,9 +79,9 @@ def small_run(device):
     losses = []
     begin = time.perf_counter()
     for _ in range(80):
-        ids = torch.randint(len(windows), size=(8,), device=device)
+        ids = torch.randint(len(windows), size=(batch,), device=device)
         losses.append(train_step(model, opt, windows[ids]))
-    print(f"80 steps, batch=8, T=16, train time={time.perf_counter()-begin:.3f}s, "
+    print(f"80 steps, batch={batch}, T=16, train time={time.perf_counter()-begin:.3f}s, "
           f"loss {losses[0]:.4f} -> {losses[-1]:.4f}")
     model.eval()
     with torch.no_grad():
@@ -95,14 +95,15 @@ def small_run(device):
     assert model.token.weight is model.head.weight
 
 
-def timing(device):
+def timing(device, batch=32):
     # 合成 token、FP32 与 PyTorch 内置算子。规模参考第 11.5 节，未加载教材数据和 dnnlpy。
     model = MiniGPT(4096, 128, 256, 4, 4, 0.1).to(device)
-    print("reference shape, parameters:", sum(p.numel() for p in model.parameters()), flush=True)
+    print("reference shape, parameters:", sum(p.numel() for p in model.parameters()),
+          f"| batch={batch}", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=3e-4, betas=(0.9, 0.95), weight_decay=0.1)
     elapsed = []
     for i in range(6):
-        windows = torch.randint(4096, (32, 129), device=device)
+        windows = torch.randint(4096, (batch, 129), device=device)
         if device.type == "cuda":
             torch.cuda.synchronize()
         before = time.perf_counter()
