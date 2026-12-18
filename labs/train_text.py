@@ -24,7 +24,9 @@ def fit(device, text: Path, steps, resume, out: Path, batch=8):
     split = int(0.9 * len(ids))
     length = 64
     windows = ids[:split].unfold(0, length + 1, 1)
-    valid = ids[split:].unfold(0, length + 1, length)[:8]
+    # 验证用尾部滑动窗（步长 1，最多 64 个）：语料小的时候，非重叠窗只剩一两个，
+    # 验证损失抖得看不出趋势；滑动窗让每个验证位置都被覆盖到。
+    valid = ids[split:].unfold(0, length + 1, 1)[:64]
     model = MiniGPT(len(vocab), length, 128, 2, 4, 0.0).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=0.001)
     rng = torch.Generator().manual_seed(87)
@@ -43,7 +45,8 @@ def fit(device, text: Path, steps, resume, out: Path, batch=8):
     out.mkdir(parents=True, exist_ok=True)
     folder = Path(tempfile.mkdtemp(prefix="text-", dir=out))
     dest = folder / "last.pt"
-    print(f"vocab={len(vocab)}, train windows={len(windows)}, valid windows={len(valid)}")
+    print(f"vocab={len(vocab)}, train windows={len(windows)}, valid windows={len(valid)}, "
+          f"parameters={sum(p.numel() for p in model.parameters())}")
     print(f"Start={start}, goal={steps}, batch={batch}, checkpoint={dest}", flush=True)
     for step in range(start + 1, steps + 1):
         model.train()
