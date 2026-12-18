@@ -14,6 +14,8 @@ Datawhale 第 87 期组队学习 · [课程材料](https://github.com/datawhalec
 
 新机器先运行 `bash bootstrap.sh`（自动判断要不要装 CUDA 版 torch，幂等），再跑 `bash server.sh` 验证单卡，再用 `bash server.sh all` 跑五个阶段的小实验。仅用 CPU 可以运行 `python labs/run.py all --device cpu`。后续阶段的代码用于预习，正式笔记会单独发布。
 
+每一步是怎么配置的、命令敲下去原始输出长什么样、数字拿什么核对、哪些地方没跑通，都记在 **[实验记录](docs/experiments.md)** 里。想复现又对不上数，先看这一篇。
+
 ## 复现 Task 1
 
 进入仓库根目录，在已装 PyTorch 的 Python 环境中运行以下命令。所有数据都在脚本内，无需 GPU。
