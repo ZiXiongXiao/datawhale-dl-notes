@@ -68,6 +68,6 @@ python task01/batches.py --last-target 0
 python task01/checks.py
 ```
 
-[主实验代码](batches.py) · [原始记录](one_step.csv) · [绘图脚本](plot.py) · [章节自测与断点续训](checks.md) · [每一步的实验记录](../docs/experiments.md)
+[主实验代码](batches.py) · [原始记录](one_step.csv) · [绘图脚本](plot.py) · [九道练习题与答案](checks.md) · [完整实验报告](../docs/experiments.md)
 
 课程来源为 Datawhale [《深度学习笔记》](https://github.com/datawhalechina/deep-learning-notes) 的[第 1 章](https://github.com/datawhalechina/deep-learning-notes/tree/main/zh/ch1-introduction)与[第 2 章](https://github.com/datawhalechina/deep-learning-notes/tree/main/zh/ch2-pytorch-introduction)。实现细节可查 [PyTorch 的 MSELoss](https://docs.pytorch.org/docs/2.15/generated/torch.nn.MSELoss.html) 和 [backward](https://docs.pytorch.org/docs/2.15/generated/torch.autograd.backward.html)。

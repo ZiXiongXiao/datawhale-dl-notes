@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 换机器只跑这一条：bash bootstrap.sh
+# 环境不对时跑这一条：bash bootstrap.sh
 # 幂等：镜像自带 CUDA 版 torch 就什么都不装，否则建 .venv-gpu 自动装。
 set -euo pipefail
 root="$(cd -- "$(dirname -- "$0")" && pwd)"

@@ -116,5 +116,5 @@ def timing(device, batch=32):
         if i:
             elapsed.append(sec)
     med = statistics.median(elapsed)
-    print(f"{4096/med:.0f} tokens/s (synthetic FP32)")
+    print(f"{batch * 128/med:.0f} tokens/s (synthetic FP32)")
     print(f"median={med:.4f}s, 2000-step estimate={med*2000/60:.1f} minutes (excluding evaluation and I/O)")

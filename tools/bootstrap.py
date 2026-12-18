@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把任意一台实例变成能跑本仓库实验的状态：换机器只跑这一条命令。
+"""把实例配成能跑本仓库实验的状态：一条命令，可重复执行。
 
 用法（在仓库根目录）：
     bash bootstrap.sh                  # 推荐
@@ -195,7 +195,7 @@ def main():
     py = str(VENV_PY) if mode == "venv-cuda" else base
     use_cuda = mode in ("image-cuda", "venv-cuda")
 
-    ok = True
+    ok = None
     if not args.skip_smoke:
         ok = smoke(py, use_cuda)
 
@@ -213,12 +213,18 @@ def main():
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     log("-" * 62)
-    log(f"结果：{mode}" + ("，冒烟通过" if ok else "，冒烟未通过"))
+    if ok is None:
+        log(f"结果：{mode}，未跑冒烟")
+    else:
+        log(f"结果：{mode}" + ("，冒烟通过" if ok else "，冒烟未通过"))
     log("下一步：bash server.sh            # 验证 GPU")
     log("        bash server.sh all        # 五个阶段")
     log("        bash server.sh bench      # 4.2M 模型计时")
-    log(f"机器指纹已写入 {STATE.name}（不进 git）")
-    return 0 if ok else 1
+    if args.report:
+        log(f"--report 只读：没有写 {STATE.name}，也没有跑冒烟")
+    else:
+        log(f"机器指纹已写入 {STATE.name}（不进 git）")
+    return 0 if ok is not False else 1
 
 
 if __name__ == "__main__":

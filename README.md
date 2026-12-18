@@ -8,24 +8,27 @@ Datawhale 第 87 期组队学习 · [课程材料](https://github.com/datawhalec
 
 同样的三条数据，整批算梯度是 −2，拆成两批、把两个平均损失等权相加再除以 2，梯度变成 +1.5。换一条样本留到最后，结果又变了。[手算与实测](task01/README.md) · [代码](task01/batches.py) · [原始数据](task01/one_step.csv)
 
+第 1、2 章九道练习题逐题答案与核对代码：[九道题](task01/checks.md)。完整的配置、命令、原始输出和结论：[实验报告](docs/experiments.md)。
+
 ## 运行实验
 
-**[换机器只跑一条命令](docs/switch-machine.md)** · [服务器环境与 GitHub 同步指南](docs/server.md) · [各机型入口](machines/README.md) · [实验代码](labs/) · [启动脚本](server.sh)
+**[实验报告](docs/experiments.md)** · [服务器环境与 GitHub 同步指南](docs/server.md) · [实验代码](labs/) · [启动脚本](server.sh)
 
-新机器先运行 `bash bootstrap.sh`（自动判断要不要装 CUDA 版 torch，幂等），再跑 `bash server.sh` 验证单卡，再用 `bash server.sh all` 跑五个阶段的小实验。仅用 CPU 可以运行 `python labs/run.py all --device cpu`。后续阶段的代码用于预习，正式笔记会单独发布。
+环境有问题时先跑 `bash bootstrap.sh`（自动判断要不要装 CUDA 版 torch，幂等），再跑 `bash server.sh` 验证单卡，`bash server.sh all` 跑五个阶段的小实验。仅用 CPU 可以运行 `python labs/run.py all --device cpu`。字符级训练用仓库自带的小语料：`bash server.sh train --text data/corpus.txt --steps 300`。后续阶段的代码用于预习，正式笔记会单独发布。
 
-每一步是怎么配置的、命令敲下去原始输出长什么样、数字拿什么核对、哪些地方没跑通，都记在 **[实验记录](docs/experiments.md)** 里。想复现又对不上数，先看这一篇。
+每个实验怎么配置、命令敲下去原始输出长什么样、数字拿什么核对、哪些地方改了，都写在 **[实验报告](docs/experiments.md)** 里。想复现又对不上数，先看这一篇。
 
 ## 复现 Task 1
 
 进入仓库根目录，在已装 PyTorch 的 Python 环境中运行以下命令。所有数据都在脚本内，无需 GPU。
 
 ```bash
-python task01/batches.py
-python task01/checks.py
+python task01/batches.py        # 四种分批方式各一步
+python task01/checks.py         # 九道练习题，每题都有断言
+python task01/plot.py           # 重绘插图，需要中文字体
 ```
 
-测试环境为 Python 3.12.8、PyTorch 2.15.0（CPU）。可用 `python -m pip install -r requirements.txt` 安装实验依赖。重绘插图另需 Matplotlib、NumPy 和中文字体。
+测试环境为 Python 3.12.3、PyTorch 2.5.1+cu124，task01 全部在 CPU 上跑（float64）。用 `python -m pip install -r requirements.txt` 安装依赖。重绘插图另需 Matplotlib 和中文字体，Debian/Ubuntu 上是 `apt-get install -y fonts-wqy-zenhei`。
 
 ## 课程路线
 

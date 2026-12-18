@@ -1,7 +1,6 @@
-"""CPU / 单卡实验入口。机型差异放在 machines/<型号>/profile.json，换机器只换 profile。"""
+"""CPU / 单卡实验入口。默认参数就是本机 vGPU-48GB 上用的那一套。"""
 
 import argparse
-import json
 import os
 from pathlib import Path
 import subprocess
@@ -10,36 +9,18 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 
-DEFAULTS = {"device": "cuda", "batch": 8, "bench_batch": 32, "steps": 200, "threads": 4}
-META = {"name", "gpu", "machines", "notes"}
-
-
-def load_profile(path):
-    """profile 只覆盖 DEFAULTS 里的参数，其余字段是给人看的元信息。"""
-    if path is None:
-        return dict(DEFAULTS), None
-    try:
-        data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
-    except json.JSONDecodeError as exc:
-        sys.exit(f"profile 不是合法 JSON（{path}）：{exc}")
-    unknown = set(data) - set(DEFAULTS) - META
-    if unknown:
-        sys.exit(f"profile 里有不认识的字段：{sorted(unknown)}")
-    merged = dict(DEFAULTS)
-    merged.update({k: v for k, v in data.items() if k in DEFAULTS})
-    return merged, data.get("name")
+DEFAULTS = {"device": "cuda", "batch": 16, "bench_batch": 128, "steps": 200, "threads": 4}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("job", choices=["smoke", "all", "1", "2", "3", "4", "5", "bench", "train"],
                         default="smoke", nargs="?")
-    parser.add_argument("--profile", type=Path, help="机型配置，machines/<型号>/profile.json")
     parser.add_argument("--device", choices=["cuda", "cpu"], default=None)
-    parser.add_argument("--batch", type=int, default=None, help="覆盖 profile 的 batch")
+    parser.add_argument("--batch", type=int, default=None, help="覆盖默认 batch")
     parser.add_argument("--bench-batch", type=int, default=None)
     parser.add_argument("--text", type=Path, help="train 使用的 UTF-8 纯文本")
-    parser.add_argument("--steps", type=int, help="train 目标总步数，默认取 profile")
+    parser.add_argument("--steps", type=int, help="train 目标总步数，默认 200")
     parser.add_argument("--resume", type=Path, help="从自己保存的 checkpoint 继续训练")
     args = parser.parse_args()
     if args.job == "train":
@@ -48,10 +29,9 @@ def main():
     elif any(v is not None for v in (args.steps, args.text, args.resume)):
         parser.error("仅 train 支持 --steps、--text、--resume")
 
-    profile, name = load_profile(args.profile)
-    device_value = args.device or profile["device"]
-    batch = args.batch or profile["batch"]
-    bench_batch = args.bench_batch or profile["bench_batch"]
+    device_value = args.device or DEFAULTS["device"]
+    batch = args.batch or DEFAULTS["batch"]
+    bench_batch = args.bench_batch or DEFAULTS["bench_batch"]
 
     try:
         import torch
@@ -61,11 +41,10 @@ def main():
     from basics import task2, task3, task4
     from minigpt import small_run, timing
 
-    torch.set_num_threads(int(profile["threads"]))
+    torch.set_num_threads(int(DEFAULTS["threads"]))
     print(f"Python {sys.version.split()[0]} | PyTorch {torch.__version__} | "
           f"wheel CUDA {torch.version.cuda} | device={device}")
-    if name:
-        print(f"profile={name} | batch={batch} | bench_batch={bench_batch}")
+    print(f"batch={batch} | bench_batch={bench_batch}")
     if device.type == "cuda":
         if not torch.cuda.is_available():
             sys.exit("未找到可用 CUDA。检查有卡模式、nvidia-smi 和 PyTorch 版本。未转为 CPU 训练。")
@@ -84,7 +63,7 @@ def main():
 
     def train(selected):
         from train_text import fit
-        fit(selected, args.text, args.steps or profile["steps"], args.resume,
+        fit(selected, args.text, args.steps or DEFAULTS["steps"], args.resume,
             Path(os.environ.get("DL_RUN_DIR", ROOT / "runs")), batch)
 
     jobs = {"1": chapter1, "2": task2, "3": task3, "4": task4,

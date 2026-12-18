@@ -14,13 +14,13 @@ git push
 
 ```bash
 # ② 服务器（正常开机 / 有卡时）
-cd ~/datawhale-dl-notes
+cd /root/autodl-tmp/datawhale-dl-notes
 git pull --ff-only
 bash server.sh          # 1) 验证 CUDA，跑 tiny MiniGPT
 bash server.sh all      # 2) 五个阶段的小实验
 ```
 
-第一次用（或换了实例）：跑一次 `bash bootstrap.sh`，它自己判断要不要装 CUDA 版 torch，见 [换机器只跑一条命令](switch-machine.md)。
+环境不对时跑一次 `bash bootstrap.sh`：它自己判断要不要装 CUDA 版 torch，镜像自带就不装。`bash bootstrap.sh --report` 只看状态，不动任何东西。
 
 ## 1. 第一次：把仓库拉到服务器
 

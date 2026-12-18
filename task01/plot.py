@@ -13,10 +13,12 @@ folder = Path(__file__).resolve().parent
 with (folder / "one_step.csv").open(encoding="utf-8") as src:
     results = list(csv.DictReader(src))
 font_names = {f.name for f in font_manager.fontManager.ttflist}
-font = next((f for f in ["Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "SimHei"]
+font = next((f for f in ["Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC",
+                             "WenQuanYi Zen Hei", "WenQuanYi Micro Hei", "SimHei",
+                             "Noto Sans CJK JP"]
              if f in font_names), None)
 if not font:
-    raise SystemExit("Plot requires a Chinese font, e.g. Noto Sans CJK SC.")
+    raise SystemExit("绘图需要中文字体。Debian/Ubuntu：apt-get install -y fonts-wqy-zenhei")
 mpl.rcParams.update({"font.family": font, "axes.unicode_minus": False})
 ink, slate, blue, rust = "#112B44", "#4F6279", "#007664", "#B5411E"
 fig = plt.figure(figsize=(10, 4.65), facecolor="#FFFFFF")
