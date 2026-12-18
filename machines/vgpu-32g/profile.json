@@ -2,7 +2,7 @@
   "name": "vgpu-32g",
   "gpu": "vGPU-32GB（切分卡，显存最小）",
   "machines": [
-    "987 机 · 4v5vvcc7kl-79d12678"
+    "987 机 · <实例 ID>"
   ],
   "device": "cuda",
   "batch": 8,

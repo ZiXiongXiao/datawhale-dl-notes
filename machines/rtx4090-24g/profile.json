@@ -2,7 +2,7 @@
   "name": "rtx4090-24g",
   "gpu": "RTX 4090 24GB（实体整卡，独占）",
   "machines": [
-    "254 机 · 16494bbe83-4f5c0bc6"
+    "254 机 · <实例 ID>"
   ],
   "device": "cuda",
   "batch": 16,

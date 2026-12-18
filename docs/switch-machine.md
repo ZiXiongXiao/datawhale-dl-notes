@@ -41,10 +41,10 @@ bash machines/cpu/run.sh             # 本机 / 无卡模式
 
 | 机器 | SSH | GPU | 现在 |
 |---|---|---|---|
-| 254 机 | 控制台复制 | RTX 4090 · 24GB | 关机，**12-21 00:00** 前要保活 |
-| 335 机 | `autodl-335` · 13096 | vGPU-48GB | 关机，12-29 前保活 |
-| 336 机 | 控制台复制 | vGPU-48GB | 关机，12-22 前保活 |
-| 987 机 | `bjb1-987` · 35519 | vGPU-32GB | 关机，12-29 前保活 |
+| 254 机 | 控制台「复制 SSH 登录指令」 | RTX 4090 · 24GB | 关机 |
+| 335 机 | `<别名>` · `<端口>` | vGPU-48GB | 关机 |
+| 336 机 | 控制台「复制 SSH 登录指令」 | vGPU-48GB | 关机 |
+| 987 机 | `<别名>` · `<端口>` | vGPU-32GB | 关机 |
 
 端口会随实例重建而变化，一律以控制台「复制 SSH 登录指令」为准。
 
@@ -68,9 +68,9 @@ bash machines/cpu/run.sh             # 本机 / 无卡模式
 
 ```bash
 # A 机：把检查点拉回本机
-scp -P <端口> root@connect.bjb1.seetacloud.com:~/datawhale-dl-notes/runs/<目录>/last.pt D:\datawhale\DL\work\
+scp -P <端口> root@<实例地址>:~/datawhale-dl-notes/runs/<目录>/last.pt <本机目录>
 # B 机：传上去继续
-scp -P <端口> D:\datawhale\DL\work\last.pt root@connect.bjb1.seetacloud.com:/root/
+scp -P <端口> <本机目录>/last.pt root@<实例地址>:/root/
 bash server.sh train --text data/corpus.txt --resume /root/last.pt --steps 400
 ```
 

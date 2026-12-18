@@ -6,9 +6,9 @@
 
 | 文件夹 | 对应机器 | 卡 | batch | bench_batch |
 |---|---|---|---|---|
-| [`rtx4090-24g/`](rtx4090-24g/profile.json) | 254 机 `16494bbe83-4f5c0bc6` | RTX 4090 · 24GB | 16 | 64 |
-| [`vgpu-48g/`](vgpu-48g/profile.json) | 335 机 `0c0340adb1-7482023b`、336 机 `5fb545beac-819e3f2a` | vGPU-48GB | 16 | 128 |
-| [`vgpu-32g/`](vgpu-32g/profile.json) | 987 机 `4v5vvcc7kl-79d12678` | vGPU-32GB | 8 | 64 |
+| [`rtx4090-24g/`](rtx4090-24g/profile.json) | 254 机 `<实例 ID>` | RTX 4090 · 24GB | 16 | 64 |
+| [`vgpu-48g/`](vgpu-48g/profile.json) | 335 机、336 机（各 `<实例 ID>`） | vGPU-48GB | 16 | 128 |
+| [`vgpu-32g/`](vgpu-32g/profile.json) | 987 机 `<实例 ID>` | vGPU-32GB | 8 | 64 |
 | [`cpu/`](cpu/profile.json) | 本机 / 无卡模式 | 无 | 8 | 32 |
 
 ## 用法

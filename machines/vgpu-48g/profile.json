@@ -2,8 +2,8 @@
   "name": "vgpu-48g",
   "gpu": "vGPU-48GB（切分卡，同一物理卡上可能有邻居）",
   "machines": [
-    "335 机 · 0c0340adb1-7482023b",
-    "336 机 · 5fb545beac-819e3f2a"
+    "335 机 · <实例 ID>",
+    "336 机 · <实例 ID>"
   ],
   "device": "cuda",
   "batch": 16,

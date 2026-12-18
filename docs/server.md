@@ -1,12 +1,12 @@
 # 服务器环境与 GitHub 同步指南
 
-适用：AutoDL 北京 B 区现有 4 台实例（单卡、Linux、root）。配套：`server.sh`、`labs/`。目标：**本机 `git push` → 服务器 `git pull` → `bash server.sh` 就能跑**。
+适用：AutoDL 容器实例（单卡、Linux、root）。配套：`server.sh`、`labs/`。目标：**本机 `git push` → 服务器 `git pull` → `bash server.sh` 就能跑**。
 
 ## 0. 一步到位
 
 ```powershell
 # ① 本机（Windows）：提交并推送
-cd D:\datawhale\DL\datawhale-dl-notes
+cd <本机仓库目录>
 git add -A
 git commit -m "Task 2 | ..."
 git push
@@ -34,7 +34,7 @@ cd datawhale-dl-notes
 
 - 代码放系统盘 `~/datawhale-dl-notes`（很小）。
 - 大数据、checkpoint 放数据盘 `/root/autodl-tmp/`。
-- SSH 别名已在 `~/.ssh/config`：`autodl-335`、`bjb1-987`；端口会随实例重建而变化，以控制台「复制 SSH 登录指令」为准。
+- SSH 别名写在 `~/.ssh/config` 里，名字自取；端口会随实例重建而变化，以控制台「复制 SSH 登录指令」为准。
 
 ## 2. 配环境（三档，从简到繁）
 
@@ -104,7 +104,7 @@ python labs/run.py all --device cpu   # 明确只用 CPU（不走 server.sh）
 | `runs/`、`*.pt`、`data/`、`.venv-gpu/` | 服务器本地 | 否（.gitignore） |
 | 大数据、checkpoint | `/root/autodl-tmp/`（数据盘） | 否 |
 
-- 训练结果拿回本机：`scp -P <端口> root@connect.bjb1.seetacloud.com:~/datawhale-dl-notes/runs/<目录>/run.log D:\datawhale\DL\work\`
+- 训练结果拿回本机：`scp -P <端口> root@<实例地址>:~/datawhale-dl-notes/runs/<目录>/run.log <本机目录>`
 - 服务器上**不要**改仓库本身要提交的内容；要改就在本机改完 push，再在服务器 `git pull --ff-only`。
 
 ## 5. 关机前
