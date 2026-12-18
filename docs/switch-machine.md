@@ -51,7 +51,7 @@ bash machines/cpu/run.sh             # 本机 / 无卡模式
 ## 为什么换机不用改代码
 
 - **不写死卡号**：`labs/run.py --device cuda` 自动用第 0 张卡；换到哪台都一样。
-- **不写死精度/显存假设**：全程 FP32，24GB 和 48GB 都能跑（差别见 [gpu-plan.md 第 9 节](gpu-plan.md)）。
+- **不写死精度/显存假设**：全程 FP32，24GB 和 48GB 都能跑。
 - **结果可复现**：`torch.manual_seed(87)` 固定，CPU/GPU 跑同一份逻辑。
 - **环境由脚本重建**，不依赖「上一台手工装过什么」。
 
@@ -92,4 +92,4 @@ bash server.sh train --text data/corpus.txt --resume /root/last.pt --steps 400
 | 驱动太老装不上 | 低于 CUDA 12.1 | 换镜像/换机器 |
 | `.machine.json` 出现在 git status | 漏了忽略规则 | 已写进 `.gitignore`，不会提交 |
 
-配套：[服务器环境与 GitHub 同步指南](server.md) · [GPU 实例排序与保活方案](gpu-plan.md) · [启动脚本](../server.sh)
+配套：[服务器环境与 GitHub 同步指南](server.md) · [机器配置入口](../machines/README.md) · [启动脚本](../server.sh)

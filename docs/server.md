@@ -110,7 +110,7 @@ python labs/run.py all --device cpu   # 明确只用 CPU（不走 server.sh）
 ## 5. 关机前
 
 - 训练完去控制台点「关机」——按量计费是开机才扣。
-- **关机不要超过 15 天**（连续关机 15 天释放实例、清空数据）→ 见 [GPU 实例选择与保活方案](gpu-plan.md)。
+- **关机不要超过 15 天**（连续关机 15 天释放实例、清空数据）。到期前用无卡模式开机一分钟再关机，倒计时会重新开始。
 - 重要结果先 `git push` 或 `scp` 回来；`runs/` 不进 git。
 
 ## 6. 常见问题
@@ -124,4 +124,4 @@ python labs/run.py all --device cpu   # 明确只用 CPU（不走 server.sh）
 | 装完 torch 变 CPU | 被默认源覆盖 | 重装 cu128 版（方案 C） |
 | 端口连不上 | 实例关机，或端口已变 | 控制台确认「运行中」并复制新 SSH 指令 |
 
-配套：[GPU 实例选择与保活方案](gpu-plan.md) · [启动脚本](../server.sh) · [实验代码](../labs/)
+配套：[实验记录](experiments.md) · [启动脚本](../server.sh) · [实验代码](../labs/)

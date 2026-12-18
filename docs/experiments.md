@@ -16,9 +16,9 @@ README 和各任务页写的是结论和数字。这一篇只记过程：用的�
 bash bootstrap.sh --report
 ```
 
-实际输出：
+实际输出（主机名里的实例 ID 换成了占位符，其余原样）：
 
-    机器    : autodl-container-0c0340adb1-7482023b / Linux x86_64
+    机器    : autodl-container-<实例 ID> / Linux x86_64
     解释器  : /root/miniconda3/bin/python3
     GPU     : NVIDIA vGPU-48GB / 49140 MiB / 驱动 580.76.05
     CUDA上限: 13.0（驱动能支持的最高版本）
@@ -293,7 +293,7 @@ loss 停在 8.36 附近，比 ln 4096 = 8.318 高一点点。也就是说 6 步�
 
 **先说要小心的地方。**我一开始拿这两份输出比，觉得「batch 32 比 batch 128 快 3 倍多，是不是 profile 配错了」。其实比的是不同的东西：batch 128 每步处理 16384 个 token，batch 32 只处理 4096 个。按 token 算，前者 853k tokens/s，后者 706k tokens/s，还是 128 快一些。
 
-**再说 tokens/s 那行的算法。**`minigpt.py` 里写的是 `4096/med`，4096 是 `bench_batch × context = 32 × 128`，只在 bench_batch=32 时成立。batch=128 时每步实际是 16384 个 token，打印出来的 212975 少算了 4 倍，真值约 85 万。这一处没改：旧日志和之前那份 GPU 规划文档引的是这个数，改了就对不上。要改的话，把 `4096/med` 换成 `batch*128/med`，并且把旧数当历史记录看。
+**再说 tokens/s 那行的算法。**`minigpt.py` 里写的是 `4096/med`，4096 是 `bench_batch × context = 32 × 128`，只在 bench_batch=32 时成立。batch=128 时每步实际是 16384 个 token，打印出来的 212975 少算了 4 倍，真值约 85 万。这一处没改：旧 `run.log` 里记的就是这个数，改了就对不上。要改的话，把 `4096/med` 换成 `batch*128/med`，并且把旧数当历史记录看。
 
 **算力核对。**按 6N·T 粗估，N=4.24M，T 是每步 token 数：batch 128 每步 417 GFLOP，0.0192 秒对应 21.7 TFLOPS，约是这张卡 FP32 峰值 82.58 TFLOPS 的 26%；batch 32 每步 104 GFLOP，0.0058 秒对应 18 TFLOPS，22%。这个模型太小，FP32 只用到两成多的算力，瓶颈在访存和 kernel 启动，换张卡也不会有数量级的差别。
 
